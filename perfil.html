@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercalocal - Mi Perfil</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-background text-secondary min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav style="background-color:#1e293b; border-bottom:1px solid #334155;" class="sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="font-extrabold text-xl text-white">Merca<span class="text-primary">local</span></span>
+                </a>
+                <!-- Desktop Links (Center) -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" style="color:#cbd5e1" class="hover:text-white hover:bg-white/10 font-medium text-sm px-3 py-1.5 rounded-md transition-colors">Inicio</a>
+                    <a href="lista-comercios.html" style="color:#cbd5e1" class="hover:text-white hover:bg-white/10 font-medium text-sm px-3 py-1.5 rounded-md transition-colors">Comercios</a>
+                </div>
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+                    <!-- Cart -->
+                    <a href="carrito.html" class="relative p-2 text-gray-500 hover:text-primary transition-colors hover:bg-green-50 rounded-full">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    </a>
+                    <!-- User Dropdown (Simulated) -->
+                    <div class="relative">
+                        <a href="dashboard-cliente.html" style="color:#cbd5e1" class="flex items-center gap-2 hover:text-white transition-colors">
+                            <img src="https://ui-avatars.com/api/?name=Cliente+Demo&background=0284c7&color=fff" alt="Avatar" class="w-8 h-8 rounded-full border border-gray-600">
+                            <span class="text-sm font-medium hidden md:block">Hola, Cliente</span>
+                            <i class="fa-solid fa-chevron-down text-xs hidden md:block"></i>
+                        </a>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <button type="button" id="mobile-menu-btn" class="md:hidden p-2 text-gray-500 hover:text-primary hover:bg-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
+                        <span class="sr-only">Abrir menú principal</span>
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu dropdown -->
+        <div style="background-color:#1e293b; border-top:1px solid #334155;" class="md:hidden hidden absolute w-full shadow-xl" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-green-50">Inicio</a>
+                <a href="lista-comercios.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-green-50">Comercios</a>
+                <a href="dashboard-cliente.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-green-50">Mi Área</a>
+            </div>
+        </div>
+    </nav>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (btn && menu && icon) {
+                btn.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                    if (menu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-xmark');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-xmark');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <main class="flex-grow flex flex-col">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+            <div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-4">
+                <a href="dashboard-cliente.html" class="text-gray-500 hover:text-primary transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al panel
+                </a>
+                <div class="flex-1 min-w-0">
+                    <h2 class="text-2xl font-bold leading-7 text-secondary sm:text-3xl sm:truncate flex items-center m-0">
+                        <i class="fa-solid fa-user-circle text-primary mr-3"></i> Mi Perfil
+                    </h2>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-sm overflow-hidden sm:rounded-2xl border border-gray-100 p-8 max-w-3xl">
+                <form class="space-y-6 flex flex-col items-center sm:items-stretch">
+                    <div class="flex items-center gap-6 mb-8 justify-center sm:justify-start">
+                        <div class="w-24 h-24 bg-orange-100 text-primary rounded-full flex items-center justify-center text-4xl shadow-inner border-2 border-white ring-4 ring-orange-50">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary">Cliente Demo</h3>
+                            <p class="text-sm text-gray-500 font-mono mt-1 px-3 py-1 bg-gray-50 rounded-full inline-block border border-gray-200">ID: 9942</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Nombre</label>
+                            <input type="text" value="Cliente" class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary transition-colors" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Apellidos</label>
+                            <input type="text" value="Demo" class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-primary focus:border-primary transition-colors" readonly>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mt-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Correo Electrónico</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" value="cliente@demo.com" class="pl-10 appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-primary transition-colors" readonly>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Teléfono</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-phone text-gray-400"></i>
+                                </div>
+                                <input type="text" value="600123456" class="pl-10 appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-900 focus:outline-none focus:ring-primary transition-colors" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full mt-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Tipo de Rol</label>
+                        <div class="bg-blue-50 text-blue-800 px-4 py-3 rounded-xl border border-blue-100 font-medium w-full md:w-1/2 flex items-center">
+                            <i class="fa-solid fa-shield-halved mr-2"></i> User
+                        </div>
+                    </div>
+
+                    <div class="w-full mt-8 pt-6 border-t border-gray-100 text-right">
+                        <button type="button" class="bg-primary hover:bg-green-700 text-white font-bold py-2.5 px-6 rounded-xl transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color:#1e293b; color:white; padding:3rem 1.5rem; margin-top:auto;">
+        <div style="max-width:80rem; margin:0 auto;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:2rem; margin-bottom:2.5rem;">
+                <div>
+                    <a href="index.html" style="display:flex; align-items:center; gap:.6rem; margin-bottom:1rem;">
+                        <span style="font-weight:800; font-size:1.15rem; color:white;">Merca<span style="color:#f97316;">local</span></span>
+                    </a>
+                    <p style="color:#9dc9a8; font-size:.85rem; line-height:1.7; margin:0;">Conectando vecinos con los mejores comercios de su barrio.</p>
+                    <div style="display:flex; gap:.75rem; margin-top:1rem;">
+                        <a href="#" style="color:#9dc9a8; font-size:1.1rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#9dc9a8'"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" style="color:#9dc9a8; font-size:1.1rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#9dc9a8'"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <p style="font-size:.7rem; font-weight:700; color:#9dc9a8; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .875rem;">Clientes</p>
+                    <div style="display:flex; flex-direction:column; gap:.5rem;">
+                        <a href="lista-comercios.html" style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Explorar Comercios</a>
+                        <a href="registro.html"   style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Crear Cuenta</a>
+                        <a href="pedidos.html"     style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Mis Pedidos</a>
+                    </div>
+                </div>
+
+                <div>
+                    <p style="font-size:.7rem; font-weight:700; color:#9dc9a8; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .875rem;">Comercios</p>
+                    <div style="display:flex; flex-direction:column; gap:.5rem;">
+                        <a href="registro.html" style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">&Uacute;nete a Mercalocal</a>
+                        <a href="dashboard-comercio.html"  style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Mi Panel</a>
+                    </div>
+                </div>
+
+                <div>
+                    <p style="font-size:.7rem; font-weight:700; color:#9dc9a8; text-transform:uppercase; letter-spacing:.08em; margin:0 0 .875rem;">Legal</p>
+                    <div style="display:flex; flex-direction:column; gap:.5rem;">
+                        <a href="#" style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Privacidad</a>
+                        <a href="#" style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">T&eacute;rminos de Uso</a>
+                        <a href="#" style="color:#c8e6cc; font-size:.875rem;" onmouseover="this.style.color='var(--ml-beige)'" onmouseout="this.style.color='#c8e6cc'">Cookies</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="border-top:1px solid #1e4d2b; padding-top:1.5rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.75rem; align-items:center;">
+                <p style="color:#5a8f6a; font-size:.825rem; margin:0;">&copy; 2026 Mercalocal. Todos los derechos reservados.</p>
+                <p style="color:#5a8f6a; font-size:.825rem; margin:0;">Hecho con <i class="fa-solid fa-heart" style="color:#e05050;"></i> para el comercio local</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
